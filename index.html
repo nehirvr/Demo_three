@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathwise — Learn to Code Your Way</title>
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      /* Sage green palette */
+      --sage-50:  #f2f7ee;
+      --sage-100: #e2edda;
+      --sage-200: #c5dab5;
+      --sage-300: #a3c28e;
+      --sage-400: #82aa6a;
+      --sage-500: #638f4d;
+      --sage-600: #4e723c;
+      --sage-700: #3b5830;
+      --sage-800: #2a3f22;
+      --sage-900: #1a2816;
+
+      --accent-gradient: linear-gradient(135deg, var(--sage-400), var(--sage-600));
+      --accent-shadow: rgba(99, 143, 77, 0.35);
+
+      --bg-dark: var(--sage-900);
+      --bg-mid:  var(--sage-800);
+      --bg-light: var(--sage-50);
+      --bg-white: #ffffff;
+
+      --text-on-dark: #f5f9f2;
+      --text-muted-dark: var(--sage-200);
+      --text-on-light: var(--sage-900);
+      --text-muted-light: var(--sage-600);
+
+      --border-dark: rgba(163, 194, 142, 0.18);
+      --border-light: rgba(99, 143, 77, 0.15);
+
+      --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --font-size-body: 1.1rem;
+      --font-size-small: 1rem;
+      --line-height: 1.7;
+
+      --section-padding: 5rem 2rem;
+      --container-width: 960px;
+      --heading-gap: 1.5rem;
+      --text-gap: 2.5rem;
+
+      --radius-card: 16px;
+      --radius-pill: 50px;
+      --transition: transform 0.2s ease, box-shadow 0.2s ease;
+      --hover-lift: translateY(-3px);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text-on-light);
+      background: var(--bg-white);
+    }
+
+    /* ─────────────────────────────────────────
+       Component One — Hero
+    ───────────────────────────────────────── */
+    #component-one {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(99, 143, 77, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(130, 170, 106, 0.1) 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--section-padding);
+    }
+
+    #component-one .container {
+      max-width: var(--container-width);
+      width: 100%;
+    }
+
+    #component-one .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      background: rgba(130, 170, 106, 0.12);
+      border: 1px solid rgba(130, 170, 106, 0.3);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sage-300);
+      letter-spacing: 0.03em;
+      margin-bottom: 2rem;
+    }
+
+    #component-one .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage-400);
+    }
+
+    #component-one h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--text-on-dark);
+      letter-spacing: -1.5px;
+      line-height: 1.08;
+      margin-bottom: var(--heading-gap);
+    }
+
+    #component-one h1 em {
+      font-style: normal;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #component-one .hero-sub {
+      font-size: var(--font-size-body);
+      color: var(--text-muted-dark);
+      line-height: var(--line-height);
+      max-width: 600px;
+      margin: 0 auto var(--text-gap);
+    }
+
+    #component-one .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: var(--text-gap);
+    }
+
+    #component-one .btn-primary {
+      display: inline-block;
+      padding: 0.95rem 2.5rem;
+      background: var(--accent-gradient);
+      color: var(--text-on-dark);
+      font-family: var(--font);
+      font-size: var(--font-size-small);
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px var(--accent-shadow);
+    }
+
+    #component-one .btn-primary:hover {
+      transform: var(--hover-lift);
+      box-shadow: 0 10px 32px var(--accent-shadow);
+    }
+
+    #component-one .btn-ghost {
+      display: inline-block;
+      padding: 0.95rem 2.5rem;
+      background: transparent;
+      color: var(--text-on-dark);
+      font-family: var(--font);
+      font-size: var(--font-size-small);
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition), border-color 0.2s ease;
+    }
+
+    #component-one .btn-ghost:hover {
+      transform: var(--hover-lift);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    #component-one .microcopy {
+      font-size: 0.85rem;
+      color: var(--sage-500);
+      margin-bottom: var(--text-gap);
+    }
+
+    #component-one .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+      padding-top: var(--text-gap);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    #component-one .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    #component-one .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* ─────────────────────────────────────────
+       Component Two — Features
+    ───────────────────────────────────────── */
+    #component-two {
+      min-height: 100vh;
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--section-padding);
+    }
+
+    #component-two .container {
+      max-width: var(--container-width);
+      width: 100%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sage-500);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--text-on-light);
+      margin-bottom: var(--heading-gap);
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      font-size: var(--font-size-body);
+      color: var(--text-muted-light);
+      line-height: var(--line-height);
+      max-width: 560px;
+      margin: 0 auto var(--text-gap);
+    }
+
+    #component-two .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    #component-two details {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+      box-shadow: 0 2px 12px rgba(42, 63, 34, 0.04);
+    }
+
+    #component-two details[open] {
+      border-color: var(--sage-300);
+      box-shadow: 0 6px 24px rgba(42, 63, 34, 0.08);
+    }
+
+    #component-two summary {
+      padding: 1.4rem 1.75rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    #component-two summary::-webkit-details-marker { display: none; }
+
+    #component-two .feature-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 8px;
+      background: var(--sage-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    #component-two summary h3 {
+      font-size: var(--font-size-small);
+      font-weight: 700;
+      color: var(--text-on-light);
+      flex: 1;
+    }
+
+    #component-two summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--sage-500);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    #component-two details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    #component-two .feature-body {
+      padding: 0 1.75rem 1.4rem 4.65rem;
+      font-size: var(--font-size-small);
+      color: var(--text-muted-light);
+      line-height: var(--line-height);
+    }
+
+    /* ─────────────────────────────────────────
+       Component Three — How It Works
+    ───────────────────────────────────────── */
+    #component-three {
+      min-height: 100vh;
+      background: var(--bg-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--section-padding);
+    }
+
+    #component-three .container {
+      max-width: var(--container-width);
+      width: 100%;
+    }
+
+    #component-three .top {
+      text-align: center;
+      margin-bottom: var(--text-gap);
+    }
+
+    #component-three .eyebrow { color: var(--sage-300); }
+
+    #component-three .section-heading {
+      color: var(--text-on-dark);
+    }
+
+    #component-three .section-sub {
+      color: var(--text-muted-dark);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #component-three .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: var(--text-gap);
+    }
+
+    #component-three .step {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-card);
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+    }
+
+    #component-three .step:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(163, 194, 142, 0.35);
+      transform: var(--hover-lift);
+    }
+
+    #component-three .step-num {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      color: var(--text-on-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    #component-three .step h4 {
+      font-size: var(--font-size-small);
+      font-weight: 700;
+      color: var(--text-on-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    #component-three .step p {
+      font-size: 0.95rem;
+      color: var(--text-muted-dark);
+      line-height: var(--line-height);
+    }
+
+    /* Sample roadmap */
+    #component-three .roadmap-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage-400);
+      margin-bottom: 1.25rem;
+    }
+
+    #component-three .roadmap {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-card);
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    #component-three .roadmap-week {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+    }
+
+    #component-three .roadmap-week .week-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage-400);
+      margin-bottom: 0.4rem;
+    }
+
+    #component-three .roadmap-week .week-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    #component-three .roadmap-week .week-topics {
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+      line-height: 1.6;
+    }
+
+    #component-three .roadmap-week.active {
+      border-color: var(--sage-400);
+      background: rgba(130, 170, 106, 0.08);
+    }
+
+    #component-three .roadmap-week.active .week-label {
+      color: var(--sage-300);
+    }
+
+    /* ─────────────────────────────────────────
+       Component Four — Testimonials + CTA
+    ───────────────────────────────────────── */
+    #component-four {
+      min-height: 100vh;
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--section-padding);
+    }
+
+    #component-four .container {
+      max-width: var(--container-width);
+      width: 100%;
+      text-align: center;
+    }
+
+    #component-four .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: var(--text-gap);
+      text-align: left;
+    }
+
+    #component-four .testimonial {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(42, 63, 34, 0.05);
+      transition: var(--transition);
+    }
+
+    #component-four .testimonial:hover {
+      transform: var(--hover-lift);
+      box-shadow: 0 10px 32px rgba(42, 63, 34, 0.1);
+      border-color: var(--sage-300);
+    }
+
+    #component-four .stars {
+      color: var(--sage-400);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    #component-four .quote {
+      font-size: var(--font-size-small);
+      color: var(--text-on-light);
+      line-height: var(--line-height);
+      margin-bottom: 1.5rem;
+    }
+
+    #component-four .author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #component-four .avatar {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    #component-four .author-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-on-light);
+    }
+
+    #component-four .author-role {
+      font-size: 0.8rem;
+      color: var(--text-muted-light);
+    }
+
+    /* CTA block */
+    #component-four .cta-block {
+      background: var(--bg-dark);
+      border-radius: var(--radius-card);
+      padding: 4rem 2.5rem;
+      background-image:
+        radial-gradient(ellipse at 30% 60%, rgba(99, 143, 77, 0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 25%, rgba(130, 170, 106, 0.12) 0%, transparent 50%);
+    }
+
+    #component-four .cta-block h3 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-on-dark);
+      letter-spacing: -0.5px;
+      margin-bottom: var(--heading-gap);
+    }
+
+    #component-four .cta-block h3 em {
+      font-style: normal;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #component-four .cta-block p {
+      font-size: var(--font-size-body);
+      color: var(--text-muted-dark);
+      line-height: var(--line-height);
+      max-width: 500px;
+      margin: 0 auto var(--text-gap);
+    }
+
+    #component-four .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    #component-four .btn-primary {
+      display: inline-block;
+      padding: 0.95rem 2.5rem;
+      background: var(--accent-gradient);
+      color: var(--text-on-dark);
+      font-family: var(--font);
+      font-size: var(--font-size-small);
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px var(--accent-shadow);
+    }
+
+    #component-four .btn-primary:hover {
+      transform: var(--hover-lift);
+      box-shadow: 0 10px 32px var(--accent-shadow);
+    }
+
+    #component-four .btn-ghost {
+      display: inline-block;
+      padding: 0.95rem 2.5rem;
+      background: transparent;
+      color: var(--text-on-dark);
+      font-family: var(--font);
+      font-size: var(--font-size-small);
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition), border-color 0.2s ease;
+    }
+
+    #component-four .btn-ghost:hover {
+      transform: var(--hover-lift);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    #component-four .cta-microcopy {
+      font-size: 0.85rem;
+      color: var(--sage-600);
+    }
+
+    /* ─────────────────────────────────────────
+       Component Five — Pricing
+    ───────────────────────────────────────── */
+    #component-five {
+      min-height: 100vh;
+      background: var(--bg-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--section-padding);
+    }
+
+    #component-five .container {
+      max-width: var(--container-width);
+      width: 100%;
+      text-align: center;
+    }
+
+    #component-five .eyebrow { color: var(--sage-300); }
+
+    #component-five .section-heading { color: var(--text-on-dark); }
+
+    #component-five .section-sub {
+      color: var(--text-muted-dark);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #component-five .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: var(--text-gap);
+    }
+
+    #component-five .toggle-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted-dark);
+    }
+
+    #component-five .toggle-label.active {
+      color: var(--text-on-dark);
+    }
+
+    #component-five .save-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--sage-400);
+      color: white;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+    }
+
+    #component-five .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    #component-five .plan {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-card);
+      padding: 2.25rem 2rem;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    #component-five .plan:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: var(--hover-lift);
+    }
+
+    #component-five .plan.featured {
+      background: rgba(130, 170, 106, 0.1);
+      border-color: var(--sage-400);
+      position: relative;
+    }
+
+    #component-five .plan-badge {
+      position: absolute;
+      top: -0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-gradient);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.9rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    #component-five .plan-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage-400);
+      margin-bottom: 0.75rem;
+    }
+
+    #component-five .plan-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-on-dark);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    #component-five .plan-price sup {
+      font-size: 1.3rem;
+      font-weight: 700;
+      vertical-align: super;
+    }
+
+    #component-five .plan-cadence {
+      font-size: 0.85rem;
+      color: var(--text-muted-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    #component-five .plan-desc {
+      font-size: var(--font-size-small);
+      color: var(--text-muted-dark);
+      line-height: var(--line-height);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    #component-five .plan-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    #component-five .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: var(--font-size-small);
+      color: var(--text-muted-dark);
+      line-height: var(--line-height);
+      margin-bottom: 0.6rem;
+    }
+
+    #component-five .plan-features li .check {
+      color: var(--sage-400);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    #component-five .plan-features li.muted {
+      opacity: 0.4;
+    }
+
+    #component-five .plan-cta {
+      display: block;
+      text-align: center;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font);
+      font-size: var(--font-size-small);
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    #component-five .plan-cta.outline {
+      border: 1.5px solid rgba(163, 194, 142, 0.35);
+      color: var(--text-on-dark);
+    }
+
+    #component-five .plan-cta.outline:hover {
+      border-color: var(--sage-300);
+      background: rgba(255, 255, 255, 0.05);
+      transform: var(--hover-lift);
+    }
+
+    #component-five .plan-cta.solid {
+      background: var(--accent-gradient);
+      color: white;
+      box-shadow: 0 4px 16px var(--accent-shadow);
+    }
+
+    #component-five .plan-cta.solid:hover {
+      transform: var(--hover-lift);
+      box-shadow: 0 10px 28px var(--accent-shadow);
+    }
+
+    #component-five .pricing-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--sage-600);
+    }
+
+    /* ─────────────────────────────────────────
+       Component Six — FAQ
+    ───────────────────────────────────────── */
+    #component-six {
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--section-padding);
+    }
+
+    #component-six .container {
+      max-width: var(--container-width);
+      width: 100%;
+    }
+
+    #component-six .top {
+      text-align: center;
+      margin-bottom: var(--text-gap);
+    }
+
+    #component-six .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    #component-six details {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    #component-six details[open] {
+      border-color: var(--sage-300);
+    }
+
+    #component-six summary {
+      padding: 1.4rem 1.75rem;
+      font-size: var(--font-size-small);
+      font-weight: 700;
+      color: var(--text-on-light);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    #component-six summary::-webkit-details-marker { display: none; }
+
+    #component-six summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--sage-500);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    #component-six details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    #component-six .faq-body {
+      padding: 0 1.75rem 1.4rem;
+      font-size: var(--font-size-small);
+      color: var(--text-muted-light);
+      line-height: var(--line-height);
+    }
+
+    #component-six .faq-footer {
+      text-align: center;
+      margin-top: var(--text-gap);
+      font-size: var(--font-size-small);
+      color: var(--text-muted-light);
+    }
+
+    #component-six .faq-footer a {
+      color: var(--sage-500);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #component-six .faq-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─────────────────────────────────────────
+       Animations
+    ───────────────────────────────────────── */
+
+    /* Floating particles */
+    @keyframes float-particle {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-110vh) translateX(var(--dx, 0px)); opacity: 0; }
+    }
+
+    #component-one {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--sage-400);
+      pointer-events: none;
+      animation: float-particle var(--dur, 12s) var(--delay, 0s) ease-in infinite;
+    }
+
+    /* Badge dot pulse */
+    #component-one .badge-dot {
+      position: relative;
+    }
+
+    #component-one .badge-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: var(--sage-400);
+      animation: pulse-ring 2.2s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); opacity: 0.8; }
+      70%  { transform: scale(3); opacity: 0; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Component One: Hero ── -->
+  <section id="component-one">
+    <div class="container">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        AI-Powered · Personalized for You
+      </div>
+      <h1>Your coding journey,<br><em>built by AI</em>.</h1>
+      <p class="hero-sub">Tell us your goal, your current level, and how much time you have. Pathwise builds you a custom learning roadmap — and adapts it as you grow.</p>
+      <div class="cta-group">
+        <a href="#component-three" class="btn-primary">Build My Roadmap</a>
+        <a href="#component-two" class="btn-ghost">See How It Works</a>
+      </div>
+      <p class="microcopy">Free to start. No credit card required.</p>
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-value" data-target="40K+">40K+</span>
+          <span class="stat-label">Learners with a roadmap</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-target="94%">94%</span>
+          <span class="stat-label">Still learning after 30 days</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-target="3×">3×</span>
+          <span class="stat-label">Faster than self-guided study</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Component Two: Features ── -->
+  <section id="component-two">
+    <div class="container">
+      <p class="eyebrow reveal">What Pathwise Does</p>
+      <h2 class="section-heading reveal" style="transition-delay:0.1s">Learning that actually fits your life</h2>
+      <p class="section-sub reveal" style="transition-delay:0.2s">Most people don't fail to learn coding because they're not smart enough. They fail because the path was wrong for them. Pathwise fixes that.</p>
+      <div class="features-list">
+
+        <details open class="reveal" style="transition-delay:0.3s">
+          <summary>
+            <div class="feature-icon">🗺️</div>
+            <h3>AI-Generated Curriculum</h3>
+          </summary>
+          <div class="feature-body">Answer five questions about your goals and schedule. Get a week-by-week curriculum built specifically for you — not a generic course everyone gets.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.4s">
+          <summary>
+            <div class="feature-icon">🎯</div>
+            <h3>Goal-Oriented Learning</h3>
+          </summary>
+          <div class="feature-body">Want to land a job? Build an app? Automate your work? Your roadmap is structured around your end goal, not a syllabus designed for someone else.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.5s">
+          <summary>
+            <div class="feature-icon">🔄</div>
+            <h3>Adapts as You Learn</h3>
+          </summary>
+          <div class="feature-body">Struggling with a concept? Moving faster than expected? Pathwise detects this and adjusts your roadmap in real time so you're never bored or lost.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.6s">
+          <summary>
+            <div class="feature-icon">⏱️</div>
+            <h3>Fits Your Schedule</h3>
+          </summary>
+          <div class="feature-body">Got 30 minutes a day? Three hours on weekends? Your roadmap is paced to your actual availability — not an idealized version of it.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.7s">
+          <summary>
+            <div class="feature-icon">🧠</div>
+            <h3>Concept-First Explanations</h3>
+          </summary>
+          <div class="feature-body">No more copying code you don't understand. Pathwise teaches the why before the how, so what you learn actually sticks and transfers.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.8s">
+          <summary>
+            <div class="feature-icon">✅</div>
+            <h3>Progress You Can See</h3>
+          </summary>
+          <div class="feature-body">A clear dashboard showing what you've covered, what's next, and how far you've come. Progress visibility is the single biggest motivator for learners who stick with it.</div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Component Three: How It Works ── -->
+  <section id="component-three">
+    <div class="container">
+      <div class="top">
+        <p class="eyebrow reveal">How It Works</p>
+        <h2 class="section-heading reveal" style="transition-delay:0.1s">From zero to roadmap in 5 minutes</h2>
+        <p class="section-sub reveal" style="transition-delay:0.2s">No quiz. No overwhelming course catalog. Just a few questions and a plan built around you.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal" style="transition-delay:0.1s">
+          <div class="step-num">1</div>
+          <h4>Tell us your goal</h4>
+          <p>Job-ready developer, hobby builder, freelancer, or something specific — your goal shapes everything that follows.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.25s">
+          <div class="step-num">2</div>
+          <h4>Share your level</h4>
+          <p>Complete beginner, dabbled before, or know one language already? We start exactly where you are, not from scratch by default.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.4s">
+          <div class="step-num">3</div>
+          <h4>Set your schedule</h4>
+          <p>Tell us how many hours per week you realistically have. Your roadmap is paced to your life, not an imaginary one.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.55s">
+          <div class="step-num">4</div>
+          <h4>Get your roadmap</h4>
+          <p>A week-by-week plan drops in seconds. Every module, resource, and project chosen by AI for your exact situation.</p>
+        </div>
+      </div>
+
+      <p class="roadmap-label">Sample roadmap — "Beginner → Job-Ready Web Developer · 10 hrs/week"</p>
+      <div class="roadmap">
+        <div class="roadmap-week active">
+          <p class="week-label">Week 1–2</p>
+          <p class="week-title">HTML & CSS Foundations</p>
+          <p class="week-topics">Box model · Flexbox · Your first webpage</p>
+        </div>
+        <div class="roadmap-week">
+          <p class="week-label">Week 3–5</p>
+          <p class="week-title">JavaScript Basics</p>
+          <p class="week-topics">Variables · Functions · DOM manipulation</p>
+        </div>
+        <div class="roadmap-week">
+          <p class="week-label">Week 6–9</p>
+          <p class="week-title">React Fundamentals</p>
+          <p class="week-topics">Components · State · Fetching data</p>
+        </div>
+        <div class="roadmap-week">
+          <p class="week-label">Week 10–13</p>
+          <p class="week-title">Backend with Node.js</p>
+          <p class="week-topics">APIs · Databases · Authentication</p>
+        </div>
+        <div class="roadmap-week">
+          <p class="week-label">Week 14–16</p>
+          <p class="week-title">Portfolio Projects</p>
+          <p class="week-topics">3 real projects · Deployment · GitHub</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Component Four: Testimonials + CTA ── -->
+  <section id="component-four">
+    <div class="container">
+      <p class="eyebrow reveal">Learner Stories</p>
+      <h2 class="section-heading reveal" style="transition-delay:0.1s">People who actually stuck with it</h2>
+      <p class="section-sub reveal" style="transition-delay:0.2s">Not cherry-picked success stories. Just what happens when the learning path finally matches the learner.</p>
+
+      <div class="testimonials-grid">
+        <div class="testimonial reveal" style="transition-delay:0.1s">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"I tried three bootcamps and two Udemy courses before Pathwise. The difference is that it started with my schedule, not a 40-hour-per-week assumption. I'm a nurse who codes on lunch breaks. Now I'm three months from job-ready."</p>
+          <div class="author">
+            <div class="avatar">MR</div>
+            <div>
+              <p class="author-name">Maria R.</p>
+              <p class="author-role">Nurse → Aspiring Frontend Developer</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal" style="transition-delay:0.25s">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"I'm 47 and convinced myself I was too old to learn. The AI roadmap didn't assume I had infinite time or a CS background. It started where I actually was. That made all the difference."</p>
+          <div class="author">
+            <div class="avatar">DK</div>
+            <div>
+              <p class="author-name">David K.</p>
+              <p class="author-role">Accountant learning to automate his own work</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal" style="transition-delay:0.4s">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"What I love is that when I got stuck on async JavaScript for two weeks, the AI noticed I wasn't completing lessons and restructured that whole section with different resources and more examples. No other platform does that."</p>
+          <div class="author">
+            <div class="avatar">ST</div>
+            <div>
+              <p class="author-name">Sofia T.</p>
+              <p class="author-role">Graphic designer learning to build her own tools</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-block">
+        <h3>Your roadmap is<br><em>waiting for you</em>.</h3>
+        <p>Answer five questions. Get a personalized week-by-week plan. Start learning today — at your pace, toward your goal.</p>
+        <div class="cta-group">
+          <a href="#" class="btn-primary">Build My Free Roadmap</a>
+          <a href="#" class="btn-ghost">See a Sample Roadmap</a>
+        </div>
+        <p class="cta-microcopy">Free to start · No credit card · Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Component Five: Pricing ── -->
+  <section id="component-five">
+    <div class="container">
+      <p class="eyebrow reveal">Pricing</p>
+      <h2 class="section-heading reveal" style="transition-delay:0.1s">Start free. Upgrade when you're ready.</h2>
+      <p class="section-sub reveal" style="transition-delay:0.2s">Most learners who upgrade do it within the first week — because they see results they want more of.</p>
+
+      <div class="toggle-row reveal" style="transition-delay:0.3s">
+        <span class="toggle-label active">Monthly</span>
+        <span class="toggle-label">Annual <span class="save-badge">Save 35%</span></span>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="plan reveal" style="transition-delay:0.1s">
+          <p class="plan-name">Free</p>
+          <p class="plan-price"><sup></sup>$0</p>
+          <p class="plan-cadence">forever</p>
+          <p class="plan-desc">Everything you need to get started and see if Pathwise works for you — no credit card, no time limit.</p>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> AI-generated roadmap (1 goal)</li>
+            <li><span class="check">✓</span> Weekly curriculum view</li>
+            <li><span class="check">✓</span> 20 curated lessons</li>
+            <li><span class="check">✓</span> Progress tracker</li>
+            <li class="muted"><span class="check">✓</span> Adaptive adjustments</li>
+            <li class="muted"><span class="check">✓</span> Multiple goal roadmaps</li>
+            <li class="muted"><span class="check">✓</span> Project feedback</li>
+          </ul>
+          <a href="#" class="plan-cta outline">Get Started Free</a>
+        </div>
+
+        <div class="plan featured reveal" style="transition-delay:0.25s">
+          <span class="plan-badge">Most Popular</span>
+          <p class="plan-name">Pro</p>
+          <p class="plan-price"><sup>$</sup>14</p>
+          <p class="plan-cadence">per month</p>
+          <p class="plan-desc">The full Pathwise experience. Unlimited roadmaps, live adaptations, and hands-on project feedback to accelerate your learning.</p>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Unlimited AI roadmaps</li>
+            <li><span class="check">✓</span> Adaptive curriculum updates</li>
+            <li><span class="check">✓</span> Full lesson library</li>
+            <li><span class="check">✓</span> Progress tracker + streaks</li>
+            <li><span class="check">✓</span> AI project feedback</li>
+            <li><span class="check">✓</span> Interview prep modules</li>
+            <li><span class="check">✓</span> Priority support</li>
+          </ul>
+          <a href="#" class="plan-cta solid">Start Pro — $14/mo</a>
+        </div>
+
+        <div class="plan reveal" style="transition-delay:0.4s">
+          <p class="plan-name">Teams</p>
+          <p class="plan-price"><sup>$</sup>9</p>
+          <p class="plan-cadence">per seat / month (min. 5)</p>
+          <p class="plan-desc">For bootcamps, universities, and coding clubs. Shared dashboards, instructor view, and group progress reports.</p>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Everything in Pro</li>
+            <li><span class="check">✓</span> Instructor dashboard</li>
+            <li><span class="check">✓</span> Group progress reports</li>
+            <li><span class="check">✓</span> Custom curriculum import</li>
+            <li><span class="check">✓</span> Bulk seat management</li>
+            <li><span class="check">✓</span> Dedicated onboarding</li>
+            <li><span class="check">✓</span> SLA support</li>
+          </ul>
+          <a href="#" class="plan-cta outline">Talk to Us</a>
+        </div>
+
+      </div>
+      <p class="pricing-note">All plans include a 14-day money-back guarantee. Cancel anytime, no questions asked.</p>
+    </div>
+  </section>
+
+  <!-- ── Component Six: FAQ ── -->
+  <section id="component-six">
+    <div class="container">
+      <div class="top">
+        <p class="eyebrow reveal">FAQ</p>
+        <h2 class="section-heading reveal" style="transition-delay:0.1s">Questions we actually get asked</h2>
+        <p class="section-sub reveal" style="transition-delay:0.2s">Honest answers. No sales-speak.</p>
+      </div>
+
+      <div class="faq-list">
+
+        <details class="reveal" style="transition-delay:0.1s">
+          <summary>Do I need any coding experience to start?</summary>
+          <div class="faq-body">None at all. When you set up your roadmap, one of the first questions is your current level. If you've never written a line of code, Pathwise starts there — explaining concepts from first principles before touching any syntax.</div>
+        </details>
+
+        <details>
+          <summary>How is this different from Udemy, Coursera, or freeCodeCamp?</summary>
+          <div class="faq-body">Those platforms give everyone the same course. Pathwise builds your curriculum around your specific goal, your schedule, and your current level. If you're stuck on something, it detects that and restructures your path. No other platform adapts to you in real time.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.2s">
+          <summary>How does the AI actually build my roadmap?</summary>
+          <div class="faq-body">You answer five questions: your goal (job, freelance, personal project), your current level, your available hours per week, your preferred language if any, and your timeline. The AI uses these inputs to sequence topics, select resources, and pace your curriculum — then monitors your progress to adjust it over time.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.3s">
+          <summary>What if I fall behind or need to change my schedule?</summary>
+          <div class="faq-body">Life happens. You can update your available hours at any time and Pathwise will rebalance your roadmap accordingly. If it detects you're consistently falling behind a module, it'll automatically adjust the pacing rather than letting you feel like you've failed.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.4s">
+          <summary>Which programming languages and paths are supported?</summary>
+          <div class="faq-body">Web development (JavaScript, TypeScript, React, Node.js), Python (data science, automation, backend), mobile (React Native, Swift basics), and general computer science foundations. More paths are added regularly based on learner demand.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.5s">
+          <summary>Can I cancel my Pro subscription anytime?</summary>
+          <div class="faq-body">Yes, anytime — no hoops, no "cancel via phone" nonsense. You can cancel directly from your account settings. You'll keep access until the end of your billing period, and we offer a 14-day money-back guarantee if you're not satisfied.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.6s">
+          <summary>Is my data private? Will you sell it?</summary>
+          <div class="faq-body">Your data is used only to power your personal roadmap and improve Pathwise's AI. We do not sell, share, or broker your personal information to third parties — ever. See our full Privacy Policy for details.</div>
+        </details>
+
+        <details class="reveal" style="transition-delay:0.7s">
+          <summary>How realistic is it to get job-ready using Pathwise?</summary>
+          <div class="faq-body">It depends on your goal, your starting point, and your consistency. For a complete beginner aiming for an entry-level web developer role at 10 hours per week, most learners reach job-readiness in 4–6 months. Pathwise won't get you there faster than the hours you put in — but it will make sure every hour counts.</div>
+        </details>
+
+      </div>
+
+      <p class="faq-footer">Still have questions? <a href="mailto:hello@pathwise.dev">Email us</a> — we reply within one business day.</p>
+    </div>
+  </section>
+
+  <script>
+    /* ── 1. Floating particles in the hero ── */
+    const hero = document.getElementById('component-one');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      const size = Math.random() * 5 + 2;
+      const dx = (Math.random() - 0.5) * 120;
+      p.style.cssText = [
+        `width:${size}px`,
+        `height:${size}px`,
+        `left:${Math.random() * 100}%`,
+        `bottom:${Math.random() * 20}%`,
+        `opacity:${Math.random() * 0.4 + 0.15}`,
+        `--dur:${(Math.random() * 10 + 10).toFixed(1)}s`,
+        `--delay:-${(Math.random() * 12).toFixed(1)}s`,
+        `--dx:${dx.toFixed(0)}px`,
+      ].join(';');
+      hero.appendChild(p);
+    }
+
+    /* ── 2. Scroll-reveal ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── 3. Animated counters ── */
+    function animateCounter(el) {
+      const raw = el.dataset.target;
+      const isX  = raw.includes('×');
+      const isK  = raw.includes('K');
+      const isPct = raw.includes('%');
+      const num  = parseFloat(raw) * (isK ? 1000 : 1);
+      const dur  = 1800;
+      const start = performance.now();
+
+      (function tick(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = Math.round(num * eased);
+
+        if      (isX)   el.textContent = cur + '×';
+        else if (isK)   el.textContent = Math.round(cur / 1000) + 'K+';
+        else if (isPct) el.textContent = cur + '%';
+        else            el.textContent = cur;
+
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = raw;
+      })(start);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-value[data-target]').forEach(el => counterObserver.observe(el));
+  </script>
+</body>
+</html>

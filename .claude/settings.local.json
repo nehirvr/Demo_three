@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.careerflow.ai)",
+      "WebFetch(domain:www.8seneca.com)"
+    ]
+  }
+}
